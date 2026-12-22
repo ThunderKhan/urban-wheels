@@ -22,7 +22,7 @@ const footerLinks = [
     title: "Resources",
     links: [
       "Blog",
-      "Car Rental Tips",
+      "Ride tips",
       "Travel Insights",
       "Safety Guides",
       "Car Models Guide",
@@ -58,8 +58,8 @@ export function SiteFooter() {
               {section.links.map((link) => (
                 <a
                   key={link}
-                  href={githubUrl}
-                  target="_blank"
+                  href="/ride"
+                  
                   rel="noreferrer"
                   className="text-muted-foreground hover:text-foreground text-sm duration-200"
                 >
@@ -70,13 +70,13 @@ export function SiteFooter() {
           ))}
           <div className="col-span-full flex w-full flex-col gap-2 lg:max-w-[240px]">
             <h3 className="mb-1.5 text-sm font-semibold lg:text-sm">
-              Subscribe to our newsletter
+              Kuching ride demo
             </h3>
 
             <p className="text-muted-foreground mb-1.5 text-[13px] leading-6 lg:text-sm">
               Join Our Community! Get exclusive travel offers and insider tips.
             </p>
-            <NewsletterSubscriptionForm />
+            <p>Fictional service. No real bookings or payments.</p>
           </div>
         </div>
 

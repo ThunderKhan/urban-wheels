@@ -1,0 +1,1 @@
+export default function Ride(){return <main className="container py-6"><iframe title="Urban Wheels ride booking" src="/ride-booking.html" className="w-full rounded-xl border" style={{height:"1100px"}} /></main>}

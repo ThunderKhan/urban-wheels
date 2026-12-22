@@ -5,7 +5,7 @@ import { Check, Gift, LifeBuoy, Map } from "lucide-react";
 import type { Metadata } from "next";
 
 import { fetchCarBySlug, fetchCars, fetchLocations } from "@/lib/db/queries";
-import { ReservationSidebar } from "./reservation-sidebar";
+import Link from "next/link";
 
 type CarPageProps = {
   params: { slug: string };
@@ -137,14 +137,7 @@ export default async function CarDetailsPage({ params }: CarPageProps) {
           </div>
         </div>
 
-        <ReservationSidebar
-          carSlug={params.slug}
-          pricePerDay={car.discounted_price_per_day || car.retail_price_per_day}
-          currency={car.discounted_price_currency || car.retail_price_currency}
-          rating={car.rating}
-          reviews={car.reviews}
-          locations={locations}
-        />
+        <aside className="rounded-xl border p-6 h-fit"><h2 className="text-xl font-semibold">Book this ride</h2><Link href="/ride" className="mt-4 block rounded-lg bg-foreground text-background p-3 text-center">Get fare estimate</Link></aside>
       </div>
     </div>
   );

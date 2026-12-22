@@ -1,3 +1,1 @@
-import { handleAuth } from "@kinde-oss/kinde-auth-nextjs/server";
-
-export const GET = handleAuth();
+import {NextResponse} from "next/server"; export function GET(){return NextResponse.json({demo:true},{status:501})}

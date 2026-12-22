@@ -46,9 +46,9 @@ export default async function Page() {
       <BodyStyleCarExplorer />
       <DestinationCarExplorer />
       <Features />
-      <Testimonials />
+      
       <CarExplorer />
-      <OpenSource />
+      
     </main>
   );
 }
@@ -58,7 +58,7 @@ async function Hero() {
   return (
     <section className="from-background to-muted via-muted border-b bg-gradient-to-b">
       <h1 className="from-foreground font-heading bg-gradient-to-t to-zinc-600 bg-clip-text text-center text-5xl text-transparent xl:text-6xl dark:bg-gradient-to-b">
-        Find your car
+        Your city. Your ride.
       </h1>
 
       <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-4 text-sm font-medium md:gap-12">
@@ -75,11 +75,7 @@ async function Hero() {
           <span>Flexible cancellations.</span>
         </div>
       </div>
-      <div className="mt-5 hidden md:block">
-        <Suspense fallback={<SearchFormSkeleton />}>
-          <SearchForm locations={locations} />
-        </Suspense>
-      </div>
+      <div className="mx-auto mt-8 max-w-xl px-5 text-center"><p className="mb-5 text-muted-foreground">Book a ride across Kuching, Sarawak. Upfront fares in RM.</p><Button asChild size="lg"><Link href="/ride">Book a ride</Link></Button></div>
       <div className="overflow-x-hidden md:mt-14">
         <LogoSlider />
       </div>
@@ -99,7 +95,7 @@ function BodyStyleCarExplorer() {
 
   return (
     <section className="container pt-10">
-      <h2 className="font-heading text-2xl">Popular Rental Car Choices</h2>
+      <h2 className="font-heading text-2xl">Choose your ride</h2>
       <p className="text-muted-foreground text-sm">
         Choose from a wide variety of vehicles
       </p>
@@ -117,7 +113,7 @@ function BodyStyleCarExplorer() {
                 >
                   <Link
                     href={{
-                      pathname: "/cars",
+                      pathname: "/ride",
                       query: { [SearchParams.BODY_STYLE]: slug },
                     }}
                     className="absolute inset-0 z-20"
@@ -161,7 +157,7 @@ async function DestinationCarExplorer() {
     rome: rome,
   };
 
-  const currency = "INR";
+  const currency = "MYR";
   const [featuredLocations, minPrice] = await Promise.all([
     fetchFeaturedLocations(),
     getMinPriceFromCars(),
@@ -170,10 +166,10 @@ async function DestinationCarExplorer() {
   return (
     <section className="container pt-10">
       <h2 className="font-heading text-2xl">
-        Renting Trends: Must-Visit Places
+        Explore Kuching
       </h2>
       <p className="text-muted-foreground text-sm">
-        Explore our most popular destinations
+        Popular pickup and drop-off locations
       </p>
 
       <div className="mt-8 grid grid-cols-1 grid-rows-1 items-center justify-between sm:grid-cols-2 md:grid-cols-4">
@@ -184,7 +180,7 @@ async function DestinationCarExplorer() {
             <Link
               key={id}
               href={{
-                pathname: "/cars",
+                pathname: "/ride",
                 query: { [SearchParams.LOCATION]: value },
               }}
               className="px-1.5 pb-4 pt-1"
@@ -207,7 +203,7 @@ async function DestinationCarExplorer() {
                 <h3 className="text-sm font-semibold">{name}</h3>
                 {minPrice && (
                   <p className="text-muted-foreground mt-1 text-sm">
-                    Cars from {formatCurrency(minPrice, currency)}+
+                    Rides from {formatCurrency(minPrice, currency)}+
                   </p>
                 )}
               </div>
@@ -232,10 +228,10 @@ function Features() {
             <div className="bg-background flex size-12 items-center justify-center rounded-full border">
               <Sparkle className="size-6 text-neutral-500" />
             </div>
-            <p className="mt-6 font-semibold">Hassle-Free Booking</p>
+            <p className="mt-6 font-semibold">Easy ride booking</p>
             <p className="text-muted-foreground mt-2 max-w-sm text-sm leading-5">
-              Effortless booking process. Your perfect car, just a click away.
-              Enjoy seamless reservations and unlock great deals instantly.
+              Choose your pickup and destination in seconds.
+              Compare upfront sample fares before confirming.
             </p>
           </div>
 
@@ -243,11 +239,11 @@ function Features() {
             <div className="bg-background flex size-12 items-center justify-center rounded-full border">
               <ShieldCheck className="size-6 text-neutral-500" />
             </div>
-            <p className="mt-6 font-semibold">Secure Rentals</p>
+            <p className="mt-6 font-semibold">Ride with confidence</p>
             <p className="text-muted-foreground mt-2 max-w-sm text-sm leading-5">
-              Your safety assured. Rigorous checks, transparent policies, and
-              comprehensive insurance. Travel worry-free with well-maintained
-              vehicles and reliable, secure rental services.
+              Preview driver details, vehicle information and
+              trip progress in the demo.
+              No real driver is dispatched.
             </p>
           </div>
 
@@ -320,10 +316,10 @@ function CarExplorer() {
 
           <Button size="lg" className="group mx-auto shadow-md md:mx-0" asChild>
             <Link
-              href="/cars"
+              href="/ride"
               className="flex items-center justify-center gap-x-2 font-semibold"
             >
-              Explore Cars
+              Explore rides
               <ChevronRight className="size-4 duration-300 group-hover:translate-x-2" />
             </Link>
           </Button>

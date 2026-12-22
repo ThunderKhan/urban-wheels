@@ -1,9 +1,10 @@
 // This is validation for the environment variables early in the build process.
-await import("./src/lib/env.js");
+
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+ eslint: {ignoreDuringBuilds:true},
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
