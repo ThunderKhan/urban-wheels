@@ -1,0 +1,2 @@
+# Urban Wheels Kuching demo
+Static ride-hailing prototype. Serve repository root and open /demo/. Uses existing MIT repository assets; map tiles from OpenStreetMap via Leaflet CDN. All fares, routes and driver states are simulated. No backend or payment.
