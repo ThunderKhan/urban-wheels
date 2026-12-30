@@ -83,8 +83,11 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
             <p className="max-w-md text-sm leading-relaxed text-white/85 sm:text-base">Explore vehicle types for city trips, family outings and longer journeys around Sarawak.</p>
             <Link href="/ride-booking.html" className="mt-2 w-fit rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#193e36] hover:bg-emerald-50">Plan a ride</Link>
           </div>
-          <div className="min-h-[160px] overflow-hidden md:min-h-0">
-            <img src="/images/fleet/kuching-fleet-hero.webp" alt="Illustrative rental vehicles on a tropical waterfront" className="h-full w-full object-cover" />
+          <div className="relative min-h-[160px] overflow-hidden md:min-h-0">
+            <img src="/images/fleet/kuching-waterfront-landmarks.webp" alt="Darul Hana Bridge and the Sarawak State Legislative Assembly across the Sarawak River in Kuching" className="h-full w-full object-cover object-top" />
+            <p className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-1 text-[10px] leading-tight text-white">
+              Photo: <a href="https://commons.wikimedia.org/wiki/File:New_Sarawak_State_Legislative_Assembly_Building_from_Darul_Hana_Bridge,_Kuching,_Sarawak.jpg" className="underline">Fabio Achilli</a> · <a href="https://creativecommons.org/licenses/by/2.0/" className="underline">CC BY 2.0</a> · cropped
+            </p>
           </div>
         </div>
       </section>
