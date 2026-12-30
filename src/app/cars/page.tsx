@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { FilterX } from "lucide-react";
 
-import { MapContainer } from "@/components/map-container";
+import Link from "next/link";
 import { SearchForm } from "@/components/search-form";
 import { CarCatalogSkeleton } from "@/components/skeletons/car-catalog-skeleton";
 import { SearchFormSkeleton } from "@/components/skeletons/search-form-skeleton";
@@ -74,62 +74,48 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
   }
 
   return (
-    <>
-      <div className="bg-background sticky inset-x-0 top-[57px] z-50 hidden h-16 items-center justify-start border-b pt-px lg:flex">
-        <div className="mx-auto w-full max-w-none px-5 sm:max-w-none sm:px-6">
-          <div className="flex items-center justify-between">
-            <p className="text-lg font-semibold">
-              {`${filteredCars.length} car${cars.length > 1 ? "s" : ""}`}
-            </p>
-
-            <div className="-mt-16">
-              <Suspense fallback={<SearchFormSkeleton compact />}>
-                <SearchForm
-                  locations={locations}
-                  compact
-                  className="transition-shadow duration-300 hover:shadow-md"
-                />
-              </Suspense>
-            </div>
-
-            <Filters
-              initialMinPrice={Math.min(...carPrices)}
-              initialMaxPrice={Math.max(...carPrices)}
-            />
+    <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-8 lg:py-10">
+      <section className="relative isolate overflow-hidden rounded-2xl bg-[#193e36] text-white">
+        <div className="grid min-h-[220px] md:grid-cols-[0.95fr_1.05fr]">
+          <div className="flex flex-col justify-center gap-3 p-6 sm:p-9">
+            <p className="text-xs font-semibold uppercase tracking-widest text-emerald-200">Urban Wheels · Kuching</p>
+            <h1 className="font-heading text-3xl leading-tight sm:text-4xl">Find your next ride.</h1>
+            <p className="max-w-md text-sm leading-relaxed text-white/85 sm:text-base">Explore vehicle types for city trips, family outings and longer journeys around Sarawak.</p>
+            <Link href="/ride-booking.html" className="mt-2 w-fit rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#193e36] hover:bg-emerald-50">Plan a ride</Link>
+          </div>
+          <div className="min-h-[160px] overflow-hidden md:min-h-0">
+            <img src="/images/fleet/kuching-fleet-hero.webp" alt="Illustrative rental vehicles on a tropical waterfront" className="h-full w-full object-cover" />
           </div>
         </div>
-      </div>
-
-      <div className="relative flex lg:min-h-[calc(100dvh-8rem)]">
-        <div className="w-full overflow-y-auto lg:w-[55%] xl:w-[63%]">
-          <Suspense fallback={<CarCatalogSkeleton />}>
-            <div className="p-4 sm:px-2 lg:py-2">
-              {filteredCars.length ?
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] justify-center gap-3">
-                  {filteredCars.map(({ id, slug }, index) => (
-                    <CarCard key={id} index={index} slug={slug} />
-                  ))}
-                </div>
-              : <div className="flex h-[calc(100dvh-11rem)] flex-col items-center justify-center rounded-md border-2 border-dashed">
-                  <FilterX size={44} />
-                  <div className="text-center">
-                    <h1 className="text-xl font-semibold">No exact matches</h1>
-                    <p className="text-muted-foreground mt-3">
-                      Try changing or removing some of your filters.
-                    </p>
-                  </div>
-                </div>
-              }
-            </div>
+      </section>
+      <section className="mt-8">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="font-heading text-2xl">Explore the fleet</h2>
+            <p className="text-muted-foreground mt-1 text-sm">{filteredCars.length} sample vehicle{filteredCars.length === 1 ? "" : "s"} · Illustrative images and pricing for this demo.</p>
+          </div>
+          <Filters initialMinPrice={Math.min(...carPrices)} initialMaxPrice={Math.max(...carPrices)} />
+        </div>
+        <div className="mb-6 hidden justify-center overflow-visible lg:flex">
+          <Suspense fallback={<SearchFormSkeleton compact />}>
+            <SearchForm locations={locations} compact />
           </Suspense>
         </div>
-
-        <div className="hidden flex-auto lg:block">
-          <div className="sticky top-[calc(8rem+1px)] my-2 mr-2 flex min-h-[calc(100dvh-8.5rem)] overflow-hidden rounded-md border">
-            <MapContainer />
-          </div>
-        </div>
-      </div>
-    </>
+        <Suspense fallback={<CarCatalogSkeleton />}>
+          {filteredCars.length ? (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filteredCars.map(({ id, slug }, index) => <CarCard key={id} index={index} slug={slug} />)}
+            </div>
+          ) : (
+            <div className="flex min-h-[280px] flex-col items-center justify-center gap-4 rounded-xl border border-dashed px-5 text-center">
+              <FilterX size={44} />
+              <h2 className="text-xl font-semibold">No exact matches</h2>
+              <p className="text-muted-foreground text-sm">Try changing or removing some of your filters.</p>
+              <Link href="/cars" className="underline">Clear filters</Link>
+            </div>
+          )}
+        </Suspense>
+      </section>
+    </main>
   );
 }

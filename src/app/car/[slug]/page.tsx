@@ -64,12 +64,13 @@ export default async function CarDetailsPage({ params }: CarPageProps) {
               </div>
             </div>
 
-            <div className="relative h-14 w-20 md:w-24">
+            <div className="relative h-24 w-36 rounded-lg bg-white md:h-32 md:w-48">
               <Image
                 src={car.image_url}
                 alt={car.name}
                 fill
                 priority
+                unoptimized
                 className="object-contain object-center"
               />
             </div>

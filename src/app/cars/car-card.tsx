@@ -41,7 +41,7 @@ export async function CarCard({ index, slug }: CarCardProps) {
   } = car;
 
   return (
-    <Card className="transition-shadow duration-300 hover:shadow-md">
+    <Card className="overflow-hidden rounded-xl transition-shadow duration-300 hover:shadow-md">
       <CardHeader>
         <div className="flex items-baseline justify-between gap-x-2 whitespace-nowrap">
           <CardTitle className="inline-block truncate text-left text-sm font-semibold">
@@ -69,14 +69,14 @@ export async function CarCard({ index, slug }: CarCardProps) {
       </CardHeader>
 
       <CardContent>
-        <div className="relative h-20 w-full">
+        <div className="relative h-40 w-full overflow-hidden rounded-lg bg-white">
           <Image
             src={image_url}
             alt={name}
             fill
-            sizes="250px"
+            sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 280px"
             priority={index < 8}
-            quality={100}
+            unoptimized
             className="object-contain object-center"
           />
         </div>
